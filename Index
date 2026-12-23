@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Login</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #090e20, #30246b, #101a36);
+  padding: 20px;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 32px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 22px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  color: white;
+  animation: appear .7s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.logo {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+  border-radius: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  background: linear-gradient(135deg,#8272ff,#4e40d8);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #b7b7d0;
+  margin-bottom: 32px;
+  font-size: 14px;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 14px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #44456d;
+  outline: none;
+  background: rgba(255,255,255,0.07);
+  color: white;
+  font-size: 15px;
+  transition: .3s;
+}
+
+.input-group input:focus {
+  border-color: #8877ff;
+  box-shadow: 0 0 12px rgba(130,114,255,.3);
+}
+
+.input-group input::placeholder {
+  color: #aaa9c4;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 65px;
+}
+
+.toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 12px;
+  color: #aaa1ff;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  margin: 5px 0 25px;
+  color: #c4c3dd;
+}
+
+.options a, .signup a {
+  color: #a99bff;
+  text-decoration: none;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(135deg,#8272ff,#5745df);
+  transition: .3s;
+}
+
+.login-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(112,91,255,.4);
+}
+
+.signup {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 13px;
+  color: #b7b7d0;
+}
+
+#message {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+@media(max-width:450px) {
+  .login-box {
+    padding: 32px 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+  <div class="logo">🔐</div>
+
+  <h1>Welcome Back!</h1>
+  <p class="subtitle">Login to your account</p>
+
+  <form id="loginForm">
+
+    <div class="input-group">
+      <label>Email Address</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="example@email.com"
+        required
+      >
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+
+      <div class="password-wrapper">
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter your password"
+          minlength="6"
+          required
+        >
+
+        <span class="toggle" id="togglePassword">
+          SHOW
+        </span>
+      </div>
+    </div>
+
+    <div class="options">
+      <label class="remember">
+        <input type="checkbox">
+        Remember me
+      </label>
+
+      <a href="#">Forgot Password?</a>
+    </div>
+
+    <button class="login-btn" type="submit">
+      Sign In →
+    </button>
+
+    <p id="message"></p>
+
+  </form>
+
+  <div class="signup">
+    Don't have an account?
+    <a href="#">Sign Up</a>
+  </div>
+
+</div>
+
+<script>
+const password = document.getElementById("password");
+const toggle = document.getElementById("togglePassword");
+
+toggle.addEventListener("click", () => {
+  const hidden = password.type === "password";
+
+  password.type = hidden ? "text" : "password";
+  toggle.textContent = hidden ? "HIDE" : "SHOW";
+});
+
+document.getElementById("loginForm")
+.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const email = document.getElementById("email").value;
+  const message = document.getElementById("message");
+
+  message.style.color = "#a99bff";
+  message.textContent =
+    "Form submitted! Connect a backend to authenticate.";
+});
+</script>
+
+</body>
+</html>
